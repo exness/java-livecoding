@@ -8,7 +8,7 @@
 
 Чтобы проверить, что среда работает, выполните:
 ```shell
-gradle clean test --tests EnvironmentSetupTest
+gradle clean test --tests EnvironmentSetupTest --info
 ```
 
 ### Задание
@@ -16,8 +16,8 @@ gradle clean test --tests EnvironmentSetupTest
    `com.exness.livecoding.models.Trade` для десериализации json,
    так что бы выполнялись тесты:
     ```shell
-    gradle test --info --tests com.exness.livecoding.models.TickTest
-    gradle test --info --tests com.exness.livecoding.models.TradeTest
+    gradle test --tests com.exness.livecoding.models.TickTest
+    gradle test --tests com.exness.livecoding.models.TradeTest
     ```
    * Примеры json находятся в тестах.
    * Класс должен реализовать getter'ы для всех полей. 
