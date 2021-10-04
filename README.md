@@ -19,7 +19,7 @@ gradle clean test --tests EnvironmentSetupTest --info
     gradle test --tests com.exness.livecoding.models.TickTest
     gradle test --tests com.exness.livecoding.models.TradeTest
     ```
-   * Примеры json находятся в тестах.
+   * Примеры json находятся в тестах, либо их можно увидеть в логах при запуске теста `EnvironmentSetupTest`.
    * Класс должен реализовать getter'ы для всех полей. 
    * Можно использовать `lombok`.
 2. Написать kafka consumer, который принимает и десериализует json в POJO-объекты
