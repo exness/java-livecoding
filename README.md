@@ -11,6 +11,18 @@
 gradle clean test --tests EnvironmentSetupTest --info
 ```
 
+### Описание репозитория
+1. Python-продюсер котировок и сделок [/producer](/producer)
+   * Котировки отправляются в топик `ticks`
+   * Сделки отправляются в топик `trades`
+   * Участвует в интеграционных тестах
+   * Нет необходимости кандидату в нём разбираться 
+2. Java-проект [/src](/src)
+   * unit- и интеграционные тесты [/src/test](/src/test)
+      * [EnvironmentSetupTest](java/com/exness/livecoding/EnvironmentSetupTest.java) интеграционый тест,
+        для проверки того, что Kafka, python-продюсеры и java-код могут работать вместе.
+   * [models](java/com/exness/livecoding/models) POJO-классы для десериализации json
+
 ### Задание
 1. Дописать следующие классы `com.exness.livecoding.models.Tick`, 
    `com.exness.livecoding.models.Trade` для десериализации json,
