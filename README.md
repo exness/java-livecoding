@@ -19,9 +19,9 @@ gradle clean test --tests EnvironmentSetupTest --info
    * Нет необходимости кандидату в нём разбираться 
 2. Java-проект [/src](/src)
    * unit- и интеграционные тесты [/src/test](/src/test)
-      * [EnvironmentSetupTest](java/com/exness/livecoding/EnvironmentSetupTest.java) интеграционый тест,
+      * [EnvironmentSetupTest](/src/main/java/com/exness/livecoding/EnvironmentSetupTest.java) интеграционый тест,
         для проверки того, что Kafka, python-продюсеры и java-код могут работать вместе.
-   * [models](java/com/exness/livecoding/models) POJO-классы для десериализации json
+   * [models](/src/test/java/com/exness/livecoding/models) POJO-классы для десериализации json
 
 ### Задание
 1. Дописать следующие классы `com.exness.livecoding.models.Tick`, 
