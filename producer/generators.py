@@ -29,6 +29,9 @@ def ticks_generator():
     seq_id = 1
     prices = {s: 1.0 for s in SYMBOLS}
     while 1:
+        # Uncomment next row to get invalid json in stream
+        # yield 'invalid json message'
+
         symbol = random.choice(SYMBOLS)
         # Calculate new price
         prices[symbol] = round(prices[symbol] + random.gauss(gauss_mu, gauss_sigma), 5)
