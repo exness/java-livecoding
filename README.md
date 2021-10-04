@@ -1,9 +1,9 @@
 # Live coding environment for Data Engineer position
 
-
 ### Для выполнения задания нужно:
 1. Машина с установленным и рабочим Docker
-2. JDK 16 + IDE для работы с Java проектами
+2. JDK 16 + IDE для работы с Java-проектами
+3. Gradle >= 7.1.1 (или можно использовать gradle-wrapper (`./gradlew`) из репозитория)
 4. Клиент к базе PostgreSQL
 
 Чтобы проверить, что среда работает, выполните:
