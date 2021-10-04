@@ -37,6 +37,11 @@ import static org.junit.jupiter.api.Assertions.*;
 @TestPropertySource(properties = {
         "spring.kafka.consumer.auto-offset-reset=earliest",
         "spring.datasource.url=jdbc:tc:postgresql:10:///databasename?TC_INITSCRIPT=init.sql&TC_DAEMON=true",
+
+        // In case of using local db
+        // "spring.datasource.url=jdbc:postgresql://localhost:5432/livecoding",
+        // "spring.datasource.username=postgres",
+        // "spring.datasource.password=mysecretpassword"
 })
 class EnvironmentSetupTest {
     protected static Logger log = LoggerFactory.getLogger(EnvironmentSetupTest.class);
