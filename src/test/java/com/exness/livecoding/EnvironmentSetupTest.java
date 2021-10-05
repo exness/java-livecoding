@@ -1,6 +1,5 @@
 package com.exness.livecoding;
 
-import lombok.extern.slf4j.Slf4j;
 import org.junit.ClassRule;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -22,6 +21,7 @@ import org.testcontainers.containers.KafkaContainer;
 import org.testcontainers.containers.Network;
 import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.images.builder.ImageFromDockerfile;
+import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
 
@@ -29,7 +29,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @RunWith(SpringRunner.class)
 @Testcontainers
@@ -48,7 +48,7 @@ class EnvironmentSetupTest {
 
     static private   Network      network  = Network.newNetwork();
 
-    @ClassRule
+    @Container
     public static KafkaContainer kafka = new KafkaContainer(DockerImageName.parse("confluentinc/cp-kafka:5.4.3"))
             .withNetwork(network)
             .withNetworkAliases("kafka");
@@ -110,7 +110,7 @@ class EnvironmentSetupTest {
 
         @KafkaListener(topics = "trades", groupId = "debug.consumer")
         public void tradesConsumer(@Payload String message) {
-            log.info("Received trade1: {}", message);
+            log.info("Received trade: {}", message);
             messages.add(message);
         }
     }
