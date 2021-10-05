@@ -24,6 +24,7 @@ gradle clean test --tests EnvironmentSetupTest --info
    * [models](/src/main/java/com/exness/livecoding/models) POJO-классы для десериализации json
 
 ### Задание
+Можно подготовится к livecoding заранее и сделать это как "домашнюю работу":
 1. Дописать следующие классы `com.exness.livecoding.models.Tick`, 
    `com.exness.livecoding.models.Trade` для десериализации json,
    так что бы выполнялись тесты:
@@ -31,8 +32,7 @@ gradle clean test --tests EnvironmentSetupTest --info
     gradle test --tests com.exness.livecoding.models.TickTest
     gradle test --tests com.exness.livecoding.models.TradeTest
     ```
-   * Примеры json находятся в тестах, либо их можно увидеть в логах при запуске теста `EnvironmentSetupTest`.
-   * Класс должен реализовать getter'ы для всех полей. 
-   * Можно использовать `lombok`.
+   * Примеры json находятся в тестах, либо их можно увидеть в логах при запуске теста `EnvironmentSetupTest`
+   * Класс должен реализовать getter'ы для всех полей
 2. Написать kafka consumer, который принимает и десериализует json в POJO-объекты
    реализованные в п.1
