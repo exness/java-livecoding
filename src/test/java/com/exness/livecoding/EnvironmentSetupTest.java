@@ -19,6 +19,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.KafkaContainer;
 import org.testcontainers.containers.Network;
+import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.images.builder.ImageFromDockerfile;
 import org.testcontainers.junit.jupiter.Container;
@@ -35,23 +36,29 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @Testcontainers
 @SpringBootTest
 @TestPropertySource(properties = {
-        "spring.kafka.consumer.auto-offset-reset=earliest",
-        "spring.datasource.url=jdbc:tc:postgresql:10:///databasename?TC_INITSCRIPT=init.sql&TC_DAEMON=true",
+        // In case of using local db and comment db configs in kafkaProperties
+//        "spring.datasource.url=jdbc:postgresql://localhost:5432/livecoding",
+//        "spring.datasource.username=postgres",
+//        "spring.datasource.password=mysecretpassword",
 
-        // In case of using local db
-        // "spring.datasource.url=jdbc:postgresql://localhost:5432/livecoding",
-        // "spring.datasource.username=postgres",
-        // "spring.datasource.password=mysecretpassword"
+        "spring.kafka.consumer.auto-offset-reset=earliest",
 })
 class EnvironmentSetupTest {
-    protected static Logger log = LoggerFactory.getLogger(EnvironmentSetupTest.class);
+    private static final Logger log = LoggerFactory.getLogger(EnvironmentSetupTest.class);
 
-    static private   Network      network  = Network.newNetwork();
+    private static final Network network = Network.newNetwork();
 
     @Container
-    public static KafkaContainer kafka = new KafkaContainer(DockerImageName.parse("confluentinc/cp-kafka:5.4.3"))
+    public static KafkaContainer kafka = new KafkaContainer(DockerImageName.parse("confluentinc/cp-kafka:7.7.7"))
             .withNetwork(network)
             .withNetworkAliases("kafka");
+
+    @Container
+    public static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>(DockerImageName.parse("postgres:16-alpine"))
+            .withDatabaseName("livecoding")
+            .withUsername("postgres")
+            .withPassword("mysecretpassword")
+            .withInitScript("init.sql");
 
     public static final ImageFromDockerfile PRODUCER_IMAGE = new ImageFromDockerfile()
             .withFileFromFile("Dockerfile", new File("Dockerfile"))
@@ -98,6 +105,10 @@ class EnvironmentSetupTest {
     static void kafkaProperties(DynamicPropertyRegistry registry) {
         registry.add("spring.kafka.consumer.group-id", () -> "live.coding.app");
         registry.add("spring.kafka.bootstrap-servers", () -> kafka.getBootstrapServers());
+
+        registry.add("spring.datasource.url", postgres::getJdbcUrl);
+        registry.add("spring.datasource.username", postgres::getUsername);
+        registry.add("spring.datasource.password", postgres::getPassword);
     }
 
     @TestConfiguration

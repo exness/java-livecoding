@@ -2,12 +2,11 @@ package com.exness.livecoding;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.kafka.annotation.KafkaListener;
 
 @SpringBootApplication
 public class LivecodingApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(LivecodingApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(LivecodingApplication.class, args);
+    }
 }
