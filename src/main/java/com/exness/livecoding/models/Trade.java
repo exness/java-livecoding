@@ -8,6 +8,7 @@ public class Trade {
         throw new RuntimeException("Not implemented");
     }
 
+    // @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyy-MM-dd HH:mm:ss.SSSSSS")
     public LocalDateTime getTime() {
         throw new RuntimeException("Not implemented");
     }
