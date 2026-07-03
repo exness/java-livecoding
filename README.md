@@ -44,7 +44,8 @@ docker-compose up -d
 ```
 Services exposed on the host:
 * Kafka broker — `localhost:9092`
-* PostgreSQL — `localhost:5432`, db `livecoding`, user `postgres`, password `mysecretpassword`
+* PostgreSQL — `localhost:5432`, db `livecoding`, user `postgres`, password `postgres`
+* PGAdmin - `localhost:8081`
 
 The application reads these settings from [application.yml](/src/main/resources/application.yml)
 (each value can be overridden via environment variables, e.g. `KAFKA_BOOTSTRAP_SERVERS`, `SPRING_DATASOURCE_URL`).

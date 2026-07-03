@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         // In case of using local db and comment db configs in kafkaProperties
 //        "spring.datasource.url=jdbc:postgresql://localhost:5432/livecoding",
 //        "spring.datasource.username=postgres",
-//        "spring.datasource.password=mysecretpassword",
+//        "spring.datasource.password=postgres",
 
         "spring.kafka.consumer.auto-offset-reset=earliest",
 })
@@ -57,7 +57,7 @@ class EnvironmentSetupTest {
     public static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>(DockerImageName.parse("postgres:16-alpine"))
             .withDatabaseName("livecoding")
             .withUsername("postgres")
-            .withPassword("mysecretpassword")
+            .withPassword("postgres")
             .withInitScript("init.sql");
 
     public static final ImageFromDockerfile PRODUCER_IMAGE = new ImageFromDockerfile()

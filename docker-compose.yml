@@ -40,16 +40,36 @@ services:
     environment:
       POSTGRES_DB: livecoding
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_PASSWORD: postgres
     volumes:
       # schema (ticks / trades / trades_enriched), same DDL as the integration test
-      - ./src/test/resources/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./init-data/livecoding_public_ticks.sql:/docker-entrypoint-initdb.d/livecoding_public_ticks.sql:ro
+      - ./init-data/livecoding_public_trades.sql:/docker-entrypoint-initdb.d/livecoding_public_trades.sql:ro
+      - ./init-data/livecoding_public_trades_enriched.sql:/docker-entrypoint-initdb.d/livecoding_public_trades_enriched.sql:ro
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d livecoding"]
       interval: 5s
       timeout: 5s
       retries: 5
+
+  # http://localhost:8081
+  pgadmin:
+    image: dpage/pgadmin4:8
+    hostname: pgadmin
+    ports:
+      - "8081:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    volumes:
+      - ./pgadmin-servers.json:/pgadmin4/servers.json:ro
+      - pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   producer-trade:
     build: .
@@ -61,3 +81,4 @@ services:
 
 volumes:
   postgres-data:
+  pgadmin-data:
