@@ -8,7 +8,7 @@ public class Tick {
         throw new RuntimeException("Not implemented");
     }
 
-    // @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyy-MM-dd HH:mm:ss.SSSSSS")
+    // @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss.SSSSSS")
     public LocalDateTime getTime() {
         throw new RuntimeException("Not implemented");
     }
